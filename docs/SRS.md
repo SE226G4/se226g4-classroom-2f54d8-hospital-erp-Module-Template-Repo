@@ -64,48 +64,62 @@
 ---
 
 ## 3. Specific Requirements (Agile Approach)
-* **Instruction:** This section translates traditional functional requirements into Agile User Stories. Every feature must be traceable to the project management board.
 
 ### 3.1 External Interface Requirements
-* **Instruction:** Detail the exact data formats, API endpoints, and UI layouts needed for the interfaces mentioned in section 2.1.
+
+**API Endpoints:**
+* `GET /api/v1/patient/verify/{NationalID}`: Returns unified file status.
+* `POST /api/v1/patient/risk-profile`: Updates medical alerts.
+
+**UI Layouts:** [Link to Figma/Mockups] (Placeholder)
 
 ### 3.2 System Features & User Stories
-* **Instruction:** Organize your requirements by Feature. For each feature, write the underlying requirements as User Stories and link them to your GitHub Issues.
 
-#### 3.2.1 Feature: [Insert Feature Name, e.g., Patient Registration]
-*   **Description:** [Briefly describe the feature].
-*   **Priority:** [High / Medium / Low].
+#### 3.2.1 Feature: Unified Patient Registration
+*   **Description:** Use of National ID to ensure a unique record and prevent duplication.
+*   **Priority:** High.
 *   **User Stories:**
-    *   **Story 1:** As a [User Role], I want to [Action/Goal] so that [Benefit/Value]. 
-        * *Acceptance Criteria:* [List what must be true for this to be considered 'Done'].
-        * *GitHub Issue:* [Link to Issue, e.g., #12]
-    *   **Story 2:** As a [User Role], I want to [Action/Goal] so that [Benefit/Value].
-        * *Acceptance Criteria:* [List criteria].
-        * *GitHub Issue:* [Link to Issue, e.g., #13]
+    *   **Story 1:** As an Admission Clerk, I want to input a patient's National ID so that the system can prevent the creation of a duplicate record if they already exist.
+        * *Acceptance Criteria:* System displays an "Existing Record" error if the ID is found.
+        * *GitHub Issue:* [#IssueID] (Placeholder)
+    *   **Story 2:** As a System, I want to generate a Digital Medical Identity so that it can be used for verification in all departments.
+        * *Acceptance Criteria:* A unique digital ID is generated only after successful validation of the National ID.
+        * *GitHub Issue:* [#IssueID] (Placeholder)
 
-#### 3.2.2 Feature: [Insert Feature Name]
-*   [Repeat the structure above for all module features].
+#### 3.2.2 Feature: Risk Profile Gatekeeping
+*   **Description:** Mandatory medical data entry before department admission.
+*   **Priority:** High.
+*   **User Stories:**
+    *   **Story 1:** As a Nurse/Doctor, I want to complete the Risk Profile (Allergies, Blood Type, Chronic Diseases) so that the patient is cleared for admission to other departments.
+        * *Acceptance Criteria:* The system blocks status changes to "Admitted" in Modules 3, 5, and 6 if Risk Profile fields are empty.
+        * *GitHub Issue:* [#IssueID] (Placeholder)
 
 ### 3.3 Performance Requirements
-* **Instruction:** Specify quantitative limits. (e.g., "The module must return query results in under 2 seconds for up to 50 concurrent users").
+* National ID search results must be returned in under [X] seconds.
+* The system must handle [Y] concurrent registration requests during peak hours (Placeholder).
 
 ### 3.4 Logical Database Requirements
-* **Instruction:** Describe the data entities managed by your module. If you are using a shared database, specify which tables your team is responsible for. (Include ERD models in the Appendix).
+
+**Patient Table:** National ID (PK), Name, Digital ID, Registration Date.
+
+**RiskProfile Table:** PatientID (FK), BloodType, AllergyArray, ChronicDiseaseArray.
 
 ### 3.5 Software System Attributes
-* **Instruction:** Define the Non-Functional Requirements (NFRs) for your module:
-  * **Reliability:** [Acceptable failure rates].
-  * **Security:** [Authentication methods, data encryption protocols].
-  * **Maintainability & Portability:** [Coding standards, documentation rules].
+
+* **Reliability:** Core services must have [99.9%] availability.
+* **Security:** Risk Profile editing is restricted to authorized medical personnel using [Authentication Protocol] (Placeholder).
+* **Maintainability:** All APIs must be documented using Swagger/OpenAPI.
 
 ---
 
 ## 4. Appendices
 ### Appendix A: Glossary & Models
-* **Instruction:** Include any Data Flow Diagrams (DFDs), Entity-Relationship Diagrams (ERDs), or detailed UI Mockups here.
+
+**Data Flow Diagram (DFD):** Showing patient data transfer.
+
+**ERD:** [Entity Relationship Diagram Link] (Placeholder)
 
 ### Appendix B: GitHub Traceability Checklist
-* **Instruction for Team Members:** Before submitting this SRS, ensure that:
-  * [ ] Every User Story in Section 3.2 has a corresponding GitHub Issue.
-  * [ ] Every GitHub Issue has an appropriate label (e.g., `enhancement`, `requirement`).
-  * [ ] Pull Requests reference the Issue IDs (e.g., `Closes #12`). 
+* **Instruction for Team Members:** 
+  * [ ] Every User Story has a corresponding GitHub Issue.
+  * [ ] Labels for "Requirement" and "Module 1" are applied.
