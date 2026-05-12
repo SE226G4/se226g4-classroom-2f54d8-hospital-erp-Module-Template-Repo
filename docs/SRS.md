@@ -18,7 +18,12 @@
 * **What the system WILL NOT do:** It will not handle financial billing, pharmacy inventory, or specific surgical scheduling.
 
 ### 1.3 Definitions, Acronyms, and Abbreviations
-* **Instruction:** Provide a table defining all technical terms, acronyms, or domain-specific language (e.g., medical terms, API, ERP) used in this document so all teams share a common understanding.
+| Term | Definition |
+|------|------------|
+| ADM-MC | Admission & Medical Coding Module |
+| Unified File | A single, unique record for a patient across all hospital departments |
+| Risk Profile | A mandatory data set including blood type, allergies, and chronic diseases |
+| Digital ID | A digital identifier used by all departments to verify patient identity |
 
 ### 1.4 References
 * **Instruction:** List all referenced documents. This must include:
