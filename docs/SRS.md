@@ -1,8 +1,8 @@
 ﻿# Software Requirements Specification (SRS)
-## Project: [Insert the Parent System Name, e.g., Hospital ERP System]
-## Module/Subsystem: [Insert Your Module Name, e.g., Laboratory Management, Clinical System, OR "Master Integration System" if you are the integration team]
+## Project: Hospital ERP System
+## Module/Subsystem: ADM-MC (Admission & Medical Coding)
 **Version:** 1.0  
-**Date:** [YYYY-MM-DD]
+**Date:** 2026-05-12
 
 ---
 
