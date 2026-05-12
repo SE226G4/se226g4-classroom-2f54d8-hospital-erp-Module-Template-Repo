@@ -26,12 +26,12 @@
 | Digital ID | A digital identifier used by all departments to verify patient identity |
 
 ### 1.4 References
-* **Instruction:** List all referenced documents. This must include:
-  * IEEE 830 Standard.
-  * Links to shared architectural documents or API contracts agreed upon with the Integration Team.
+
+  * IEEE 830-1998 Standard for Software Requirements Specifications.
+  * Hospital ERP Master Architectural Document.
 
 ### 1.5 Overview
-* **Instruction:** Briefly explain how the rest of this SRS document is organized.
+* This document is organized into four sections: Introduction, Overall Description of the module's role, Specific Requirements using an Agile approach (User Stories), and Appendices for technical models
 
 ---
 
