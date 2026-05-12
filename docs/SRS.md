@@ -37,25 +37,29 @@
 
 ## 2. Overall Description
 ### 2.1 Product Perspective
-* **Instruction:** Explain how your software fits into the bigger picture. 
-  * **For Subsystem Teams:** State clearly that your module is a component of a larger system. How does it interact with the master database or other modules?
-  * **For the Integration Team:** Provide the high-level block diagram showing all subsystems and their connection points.
+* The ADM-MC module is a core component of the larger Hospital ERP system.
+* It acts as the primary data source for all other subsystems; no procedure or service in Pharmacy, Surgery, or Inpatient departments can be executed without identity verification through this module.
 
-*   **2.1.1 System Interfaces:** [List the exact integration points and APIs your module exposes to, or consumes from, other teams].
-*   **2.1.2 User Interfaces:** [Describe the logical characteristics of your UI. Are you following a shared design system?].
-*   **2.1.3 Hardware Interfaces:** [List any required hardware, e.g., barcode scanners for labs, or state "None"].
-*   **2.1.4 Software Interfaces:** [Specify OS requirements, database dependencies, or third-party libraries].
-*   **2.1.5 Communications Interfaces:** [Define networking protocols used, e.g., HTTP/REST, WebSockets].
-*   **2.1.6 Memory & Operational Constraints:** [State minimum RAM, storage, and normal operating assumptions].
+* **2.1.1 System Interfaces:** Provides APIs for patient verification and Risk Profile retrieval to Modules 2 through 6.
+* **2.1.2 User Interfaces:** Uses the shared Hospital ERP interface patterns for admission, search, and risk-profile management screens.
+* **2.1.3 Hardware Interfaces:** None.
+* **2.1.4 Software Interfaces:** Integrates with the shared Hospital ERP application stack and the central patient data repository.
+* **2.1.5 Communications Interfaces:** Exposes and consumes secure HTTP/REST APIs.
+* **2.1.6 Memory & Operational Constraints:** Operates within standard workstation/server resources defined by the Hospital ERP deployment environment.
 
 ### 2.2 Product Functions
-* **Instruction:** Provide a high-level, bulleted summary of the major functions your software performs. Do not go into deep detail here (save it for Section 3).
+* Unified Registration: Creating a unique record using the National ID.
+* Duplicate Prevention: Blocking the creation of a new file if a record already exists.
+* Digital Identity Issuance: Generating a digital ID for cross-departmental use.
+* Medical Coding/Risk Profiling: Recording critical medical alerts.
 
 ### 2.3 User Characteristics
-* **Instruction:** Who will use your specific module? (e.g., Lab Technicians, Doctors, System Admins). Describe their technical expertise level.
+* Admission Clerks: High-frequency users focused on administrative data entry.
+* Medical Staff (Nurses/Doctors): Responsible for clinical coding and updating the Risk Profile.
 
 ### 2.4 Constraints, Assumptions, and Dependencies
-* **Instruction:** List any factors that limit your development (e.g., medical data privacy laws, reliance on another team finishing their API first, specific coding languages mandated).
+* Dependency: All other hospital modules are strictly dependent on the output of this module.
+* Constraint: The system must prevent admission to any department (Wards, Surgery, ER) if the Risk Profile is incomplete.
 
 ---
 
