@@ -8,12 +8,14 @@
 
 ## 1. Introduction
 ### 1.1 Purpose
-* **Instruction:** Describe the specific purpose of this document. Who is the intended audience? If you are a subsystem team, explain how this document defines your specific module. If you are the Integration Team (Team Leaders), explain how this document governs the entire system.
+* **Instruction:** The purpose of this document is to define the functional and non-functional requirements for the Admission & Medical Coding (ADM-MC) module. This module serves as the foundational component of the Hospital ERP, ensuring accurate patient identification and safety data management
+. The intended audience includes developers, the integration team, and hospital administrative stakeholders.
 
 ### 1.2 Scope
-* **Instruction:** Define the boundaries of your system. 
-  * What are the core goals and benefits?
-  * **Crucial:** Explicitly list what your system *will* do and what it *will NOT* do to prevent overlap with other teams.
+* **Core Goals:** Eliminate patient record duplication, establish a "Unified File" per patient, and provide a digital medical identity.
+
+* **What the system WILL do:** Verify identities via National ID, manage the "Risk Profile" (allergies, blood type, chronic diseases), and act as the gatekeeper for patient admissions.
+* **What the system WILL NOT do:** It will not handle financial billing, pharmacy inventory, or specific surgical scheduling.
 
 ### 1.3 Definitions, Acronyms, and Abbreviations
 * **Instruction:** Provide a table defining all technical terms, acronyms, or domain-specific language (e.g., medical terms, API, ERP) used in this document so all teams share a common understanding.
