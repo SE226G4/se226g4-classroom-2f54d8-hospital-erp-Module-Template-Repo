@@ -1,11 +1,19 @@
 ﻿# Module Name: [e.g., Surgery Optimization System]
-## Project: [Hospital ERP / MediChain]
-**Module Code:** [e.g., SURG-05]
+## Project: Hospital ERP / MediChain
+**Module Code:** ADM-MC
 
 ---
 
 ## 📝 Module Overview
-Provide a brief description of what this module does based on the project text. (e.g., This module manages operating room schedules and prevents booking conflicts).
+This module serves as the "Nucleus" and the "Single Source of Truth" for the entire Hospital ERP system
+. Its primary purpose is to manage patient identity and medical safety data, ensuring that no medical procedure can be performed without a verified digital identity
+
+## Key Strategic Objectives:
+* Zero Duplication: Utilizing the National ID as a unique, definitive key to prevent overlapping patient records
+.
+* Digital Medical ID: Creating a unified profile that follows the patient across all hospital departments (Inpatient, Surgery, Emergency)
+.
+* Risk Profile Enforcement: Mandatory documentation of allergies, blood types, and chronic diseases. This acts as a "Technical Constraint" that prevents the Pharmacy from dispensing medicine or Surgery from scheduling operations if data is missing
 
 ---
 
@@ -14,10 +22,10 @@ Provide a brief description of what this module does based on the project text. 
 
 | Member Name | Primary Responsibility | Assigned Tasks (Examples) | GitHub Profile |
 | :--- | :--- | :--- | :--- |
-| **Student 1 (Leader)** | Integration & Architecture | Component Diagrams, API Specs, Team Coordination | [Link] |
-| **Student 2** | Requirements & Analysis | Functional Requirements, Use Case Diagrams | [Link] |
-| **Student 3** | Process Modeling | Activity Diagrams, Business Rules Validation | [Link] |
-| **Student 4** | Data Design | ERD, Database Schema, Class Diagrams | [Link] |
+| **Ali Ali** | Integration & Architecture | Component Diagrams, API Specs, Team Coordination | [https://github.com/aliali29] |
+| **Majd Omran** | Requirements & Analysis | Functional Requirements, Use Case Diagrams | [https://github.com/majdomran-it] |
+| **Mohammed Dandash** | Process Modeling | Activity Diagrams, Business Rules Validation | [https://github.com/MohamadDandash] |
+| **Hussien Mousa** | Data Design | ERD, Database Schema, Class Diagrams | [https://github.com/Husseinm963] |
 | **Student 5 (Optional)** | Interaction Design | Sequence Diagrams, Logic Flow | [Link] |
 | **Student 6 (Optional)** | UI/UX & Frontend | Wireframes, Interface Logic, User Stories | [Link] |
 
@@ -33,10 +41,13 @@ Provide a brief description of what this module does based on the project text. 
 ---
 
 ## 🔗 Integration Points
-*How this module communicates with others:*
-* **Inbound:** Data received from [Module Name].
-* **Outbound:** Data sent to [Module Name].
-
+*As the central data provider, this module integrates with:*
+* **Inbound:** 
+  * Civil Registry (External): Verification data for National IDs to ensure record uniqueness and data integrity
+* **Outbound:** 
+  * Pharmacy (PHM-LOG): Providing the Risk Profile to verify allergies before medication is dispensed
+  * Surgery (SURG-OPT): Verifying blood types and patient readiness before surgical schedulin
+  * Inpatient & Bed Management (IPD-BED): Synchronizing digital identities for bed assignments and admissions
 ---
 ## 🛠 Tools Used
 * **Modeling:** e.g., StarUML / Lucidchart.
