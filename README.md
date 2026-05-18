@@ -1,4 +1,4 @@
-﻿# Module Name: [e.g., Surgery Optimization System]
+﻿# Module Name:  Admission & Medical Coding (ADM-MC)
 ## Project: Hospital ERP / MediChain
 **Module Code:** ADM-MC
 
